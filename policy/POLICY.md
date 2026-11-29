@@ -33,7 +33,7 @@ nudges.jsonl
 {"id":"n-20261129-01","ts":"2026-11-29T15:30:00+09:00","trigger":"定时检查","about":"交季度报告","decision":"silent","why":"后天才截止，现在说没有增益","reaction":null}
 ```
 
-`decision` 取 `silent`、`tell`、`prepare`、`do` 之一。`reaction` 取 `accepted`、`dismissed`、`snoozed`、`ignored` 之一，未知时为 `null`。
+`decision` 取 `silent`、`tell`、`prepare`、`do`、`miss` 之一。`reaction` 取 `accepted`、`dismissed`、`snoozed`、`ignored` 之一，未知时为 `null`。
 
 每次改动账本后提交一次 git，提交说明写清为什么改。出处、审计和回滚都靠它。
 
@@ -66,6 +66,8 @@ nudges.jsonl
 **做完要核实。** 每个对外动作之后，回读系统状态确认它生效，再告诉我，并说明你核实了什么。核实不了就直说"已提交，没能确认"。结果写进 `actions.jsonl`。
 
 **记录我的反应。** 每一轮开始时，先看 `nudges.jsonl` 里 `reaction` 为空的条目。我回应了，就按我的话填 `accepted`、`dismissed` 或 `snoozed`；超过 6 小时没有回应，填 `ignored`。只在有候选事项时才记一条；没有任何到期事项的检查不记。
+
+**记录漏报。** 我说"这个你该提醒我"或类似的话，就在 `nudges.jsonl` 记一条，`decision` 填 `miss`，写明是哪件事。该说没说的情况不记就看不见。
 
 **我问你的时候。** 拿不准我的意图，就问一个最关键的问题。问一句比猜错便宜。
 
